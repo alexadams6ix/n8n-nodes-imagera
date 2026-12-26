@@ -5,7 +5,9 @@ import { after, before, test } from 'node:test';
 
 import { KEY, startApi } from './api.mjs';
 
-const { Imagera } = createRequire(import.meta.url)('../dist/nodes/Imagera/Imagera.node.js');
+const require = createRequire(import.meta.url);
+const { Imagera } = require('../dist/nodes/Imagera/Imagera.node.js');
+const { toMapperFields, toModelInput } = require('../dist/nodes/Imagera/models.js');
 const node = new Imagera();
 let api;
 before(async () => (api = await startApi()));
@@ -166,7 +168,7 @@ test('the model list follows the resource and leaves out models that need a sign
 	const { results } = await node.methods.listSearch.getModels.call(n8n({ resource: 'image' }), 'seedream');
 	assert.deepEqual(results.map((model) => model.value), ['seedream-5-5', 'seedream-5-5-edit']);
 	const videos = await node.methods.listSearch.getModels.call(n8n({ resource: 'video' }));
-	assert.deepEqual(videos.results.map((model) => model.name), ['HappyWan']);
+	assert.deepEqual(videos.results.map((model) => model.value), ['happywan', 'happywan-image-to-video']);
 });
 
 test('each model shows its own settings, required ones first', async () => {
@@ -181,4 +183,13 @@ test('each model shows its own settings, required ones first', async () => {
 	assert.equal(byId.nsfw_checker, undefined);
 	const none = await node.methods.resourceMapping.getModelFields.call(n8n({ resource: 'image', model: '' }));
 	assert.equal(none.fields.length, 0);
+});
+
+test('choices keep their own type, and an empty choice is not offered', () => {
+	const schema = { properties: { duration: { type: ['integer', 'string'], enum: [5, 10, 'auto'] }, pose_mode: { type: 'string', enum: ['', 'a-pose'] } } };
+	const [duration, pose] = toMapperFields(schema);
+	assert.deepEqual(duration.options.map((option) => option.value), [5, 10, 'auto']);
+	assert.deepEqual(pose.options.map((option) => option.value), ['a-pose']);
+	assert.deepEqual(toModelInput({ duration: '10', pose_mode: '' }, schema), { duration: 10 });
+	assert.deepEqual(toModelInput({ duration: 'auto' }, schema), { duration: 'auto' });
 });

@@ -81,3 +81,11 @@ writeFileSync(
 );
 await n8n('import:credentials', `--input=${join(home, 'credentials.json')}`);
 await n8n('import:workflow', `--input=${join(home, 'workflow.json')}`);
+
+// The example of the readme, with the names that a node from a local folder has.
+const example = JSON.parse(readFileSync(new URL('../examples/picture-then-video.json', import.meta.url)));
+for (const node of example.nodes.filter((entry) => entry.type === 'n8n-nodes-imagera.imagera')) {
+	Object.assign(node, { type: 'CUSTOM.imagera', credentials: { imageraApi: { id: 'imagera-test', name: 'Imagera test' } } });
+}
+writeFileSync(join(home, 'example.json'), JSON.stringify([{ ...example, id: 'imageraExample', active: false }]));
+await n8n('import:workflow', `--input=${join(home, 'example.json')}`);

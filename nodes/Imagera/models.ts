@@ -63,7 +63,8 @@ export function toMapperFields(schema: InputSchema): ResourceMapperField[] {
 			canBeUsedToMatch: false,
 			display: true,
 			type: fieldType(field),
-			options: field.enum?.map((value) => ({ name: String(value), value })),
+			// Some models have an empty choice that means "leave it to the model". That is what an empty field does.
+			options: field.enum?.filter((value) => value !== '').map((value) => ({ name: String(value), value })),
 			removed: !required.has(key) && !SHOWN.has(key),
 		}))
 		.sort((a, b) => Number(b.required) - Number(a.required));

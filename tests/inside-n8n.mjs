@@ -3,11 +3,16 @@ import assert from 'node:assert/strict';
 
 import { api, n8n, nodes } from './setup.mjs';
 
-try {
-	const output = await n8n('execute', '--id=imageraTest', '--rawOutput');
+/** Runs a workflow and returns a function that gives the items a node put out. */
+async function run(id) {
+	const output = await n8n('execute', `--id=${id}`, '--rawOutput');
 	const { resultData } = JSON.parse(output.slice(output.indexOf('{'))).data;
 	assert.equal(resultData.error, undefined, JSON.stringify(resultData.error));
-	const result = (name) => resultData.runData[name][0].data.main[0];
+	return (name) => resultData.runData[name][0].data.main[0];
+}
+
+try {
+	const result = await run('imageraTest');
 
 	assert.equal(result('Picture').length, 2);
 	assert.equal(result('Picture')[1].json.status, 'COMPLETED');
@@ -22,7 +27,15 @@ try {
 	assert.deepEqual(started('seedream-5-5-edit'), ['fail once, item 0', 'fail once, item 0', 'fail once, item 1', 'fail once, item 1']);
 	// The answer to the first request gets lost. The run must not be started, or paid, twice.
 	assert.deepEqual(started('happywan'), ['lost answer 0', 'lost answer 1']);
-	console.log(`ok: ${nodes.length} nodes ran inside n8n ${(await n8n('--version')).trim()}, ${api.log.length} requests`);
+
+	const [film] = (await run('imageraExample'))('Make the video');
+	assert.equal(film.json.videos.length, 2);
+	assert.ok(film.binary.data);
+	const { body } = api.log.filter((entry) => entry.path === '/v1/queue/happywan-image-to-video').at(-1);
+	assert.match(body.image_urls[0], /\/files\/req_/);
+	assert.match(body.prompt, /^The camera moves slowly/);
+
+	console.log(`ok: the example and ${nodes.length} nodes ran inside n8n ${(await n8n('--version')).trim()}, ${api.log.length} requests`);
 } finally {
 	api.stop();
 }

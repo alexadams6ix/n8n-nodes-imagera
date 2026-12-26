@@ -25,6 +25,8 @@ For real runs create a live key and add a balance at [platform.imagera.ai/billin
 | Run | Get | Returns the state of a run and, once it is finished, its files |
 | Run | Cancel | Cancels a run that is still in the queue |
 
+<img src="https://raw.githubusercontent.com/alexadams6ix/n8n-nodes-imagera/main/docs/node.png" width="420" alt="The Imagera node in n8n: resource Image, model Seedream 5.5, with its prompt, aspect ratio and size">
+
 Choose a model and its own settings appear: the picture size of Seedream, the length of a HappyWan video, the voice of ElevenLabs. Required settings are shown at once. The others are under **Add setting**.
 
 ## Example: a product photo becomes a video

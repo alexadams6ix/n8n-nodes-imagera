@@ -48,11 +48,19 @@ const nodes = [
 	{ id: 'start', name: 'Start', type: 'n8n-nodes-base.manualTrigger', typeVersion: 1, position: [0, 0], parameters: {} },
 	{
 		id: 'ideas',
-		name: 'Two Ideas',
+		name: 'Ideas',
 		type: 'n8n-nodes-base.set',
 		typeVersion: 3.4,
-		position: [200, 0],
-		parameters: { mode: 'raw', duplicateItem: true, duplicateCount: 1, jsonOutput: '{ "idea": "a red shoe" }', options: {} },
+		position: [130, 0],
+		parameters: { mode: 'raw', jsonOutput: '{ "idea": ["a red shoe", "a blue hat"] }', options: {} },
+	},
+	{
+		id: 'split',
+		name: 'One Item per Idea',
+		type: 'n8n-nodes-base.splitOut',
+		typeVersion: 1,
+		position: [260, 0],
+		parameters: { fieldToSplitOut: 'idea', options: {} },
 	},
 	imagera('Picture', 400, generate('image', 'seedream-5-5', { prompt: '={{ $json.idea }} number {{ $itemIndex }}', size: '2K' }, { download: true })),
 	imagera('Upload', 600, { resource: 'file', operation: 'upload', binaryPropertyName: 'data' }),
@@ -89,7 +97,7 @@ try {
 	assert.equal(result('Video')[1].json.videos.length, 2);
 
 	const started = (model) => [...api.runs.values()].filter((run) => run.id === model).map((run) => run.text);
-	assert.deepEqual(started('seedream-5-5'), ['a red shoe number 0', 'a red shoe number 1']);
+	assert.deepEqual(started('seedream-5-5'), ['a red shoe number 0', 'a blue hat number 1']);
 	// Each edit fails once. n8n repeats the node, and only what failed is started again.
 	assert.deepEqual(started('seedream-5-5-edit'), ['fail once, item 0', 'fail once, item 0', 'fail once, item 1', 'fail once, item 1']);
 	// The answer to the first request gets lost. The run must not be started, or paid, twice.

@@ -1,0 +1,143 @@
+{
+	"name": "Picture, then video (Imagera)",
+	"nodes": [
+		{
+			"id": "1",
+			"name": "Start",
+			"type": "n8n-nodes-base.manualTrigger",
+			"typeVersion": 1,
+			"position": [
+				0,
+				0
+			],
+			"parameters": {}
+		},
+		{
+			"id": "2",
+			"name": "Idea",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [
+				220,
+				0
+			],
+			"parameters": {
+				"mode": "manual",
+				"assignments": {
+					"assignments": [
+						{
+							"id": "a",
+							"name": "picture",
+							"type": "string",
+							"value": "A pair of white running shoes on wet asphalt, early morning light, seen from low down"
+						},
+						{
+							"id": "b",
+							"name": "movement",
+							"type": "string",
+							"value": "The camera moves slowly around the shoes, a raindrop falls into a puddle"
+						}
+					]
+				},
+				"options": {}
+			}
+		},
+		{
+			"id": "3",
+			"name": "Make the picture",
+			"type": "n8n-nodes-imagera.imagera",
+			"typeVersion": 1,
+			"position": [
+				440,
+				0
+			],
+			"parameters": {
+				"resource": "image",
+				"operation": "generate",
+				"model": {
+					"__rl": true,
+					"mode": "id",
+					"value": "seedream-5-5"
+				},
+				"settings": {
+					"mappingMode": "defineBelow",
+					"value": {
+						"prompt": "={{ $json.picture }}",
+						"aspect_ratio": "16:9"
+					},
+					"matchingColumns": [],
+					"schema": []
+				},
+				"options": {}
+			}
+		},
+		{
+			"id": "4",
+			"name": "Make the video",
+			"type": "n8n-nodes-imagera.imagera",
+			"typeVersion": 1,
+			"position": [
+				660,
+				0
+			],
+			"parameters": {
+				"resource": "video",
+				"operation": "generate",
+				"model": {
+					"__rl": true,
+					"mode": "id",
+					"value": "happywan-image-to-video"
+				},
+				"settings": {
+					"mappingMode": "defineBelow",
+					"value": {
+						"prompt": "={{ $('Idea').item.json.movement }}",
+						"image_urls": "={{ $json.url }}"
+					},
+					"matchingColumns": [],
+					"schema": []
+				},
+				"options": {
+					"download": true
+				}
+			}
+		}
+	],
+	"connections": {
+		"Start": {
+			"main": [
+				[
+					{
+						"node": "Idea",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Idea": {
+			"main": [
+				[
+					{
+						"node": "Make the picture",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Make the picture": {
+			"main": [
+				[
+					{
+						"node": "Make the video",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	},
+	"settings": {},
+	"pinData": {}
+}

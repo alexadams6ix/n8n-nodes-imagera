@@ -1,0 +1,63 @@
+{
+	"name": "n8n-nodes-imagera",
+	"version": "0.1.0",
+	"description": "n8n community node for Imagera: make images, videos, voices, music and 3D models with 400 AI models",
+	"license": "MIT",
+	"homepage": "https://imagera.ai",
+	"keywords": [
+		"n8n-community-node-package",
+		"imagera",
+		"ai",
+		"image-generation",
+		"video-generation",
+		"text-to-speech",
+		"music-generation"
+	],
+	"author": {
+		"name": "Imagera",
+		"email": "support@imagera.ai"
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/alexadams6ix/n8n-nodes-imagera.git"
+	},
+	"bugs": {
+		"url": "https://github.com/alexadams6ix/n8n-nodes-imagera/issues"
+	},
+	"engines": {
+		"node": ">=20"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"release": "n8n-node release",
+		"test": "node --test tests/node.test.mjs",
+		"test:n8n": "node tests/inside-n8n.mjs",
+		"prepublishOnly": "n8n-node prerelease"
+	},
+	"files": [
+		"dist"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/ImageraApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/Imagera/Imagera.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "^1.7.4",
+		"eslint": "9.39.4",
+		"prettier": "3.8.3",
+		"release-it": "21.2.0",
+		"typescript": "5.9.3"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}

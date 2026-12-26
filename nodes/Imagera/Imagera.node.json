@@ -1,0 +1,21 @@
+{
+	"node": "n8n-nodes-imagera.imagera",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": [
+		"AI",
+		"Marketing"
+	],
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://platform.imagera.ai/docs/authentication"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://github.com/alexadams6ix/n8n-nodes-imagera#readme"
+			}
+		]
+	}
+}

@@ -4,8 +4,13 @@
 	"codexVersion": "1.0",
 	"categories": [
 		"AI",
-		"Marketing"
+		"Marketing & Content"
 	],
+	"subcategories": {
+		"AI": [
+			"Miscellaneous"
+		]
+	},
 	"resources": {
 		"credentialDocumentation": [
 			{

@@ -77,7 +77,7 @@ try {
 	await n8n('import:credentials', `--input=${join(home, 'credentials.json')}`);
 	await n8n('import:workflow', `--input=${join(home, 'workflow.json')}`);
 	const output = await n8n('execute', '--id=imageraTest', '--rawOutput');
-	const { resultData } = JSON.parse(output.slice(output.indexOf('{"'))).data;
+	const { resultData } = JSON.parse(output.slice(output.indexOf('{'))).data;
 	assert.equal(resultData.error, undefined, JSON.stringify(resultData.error));
 	const result = (name) => resultData.runData[name][0].data.main[0];
 

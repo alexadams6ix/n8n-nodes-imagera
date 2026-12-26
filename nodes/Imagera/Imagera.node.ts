@@ -17,14 +17,14 @@ import { getRun, runModel } from './runs';
 
 /** One entry per kind of output. The value is the API's own word for it. */
 const OUTPUTS = [
-	{ value: 'image', noun: 'an image', model: 'seedream-5-5', name: 'Seedream 5.5' },
-	{ value: 'video', noun: 'a video', model: 'happywan', name: 'HappyWan' },
-	{ value: 'audio', noun: 'speech, music or a sound', model: 'elevenlabs-v4', name: 'ElevenLabs v4' },
+	{ value: 'image', noun: 'an image', model: 'seedream-5-5', label: 'Seedream 5.5' },
+	{ value: 'video', noun: 'a video', model: 'happywan', label: 'HappyWan' },
+	{ value: 'audio', noun: 'speech, music or a sound', model: 'elevenlabs-v4', label: 'ElevenLabs v4' },
 	{
 		value: 'model3d',
 		noun: 'a 3D model',
 		model: 'imagera-3d-hi3d-3-0-from-image',
-		name: 'Hi3D 3.0 — From Image',
+		label: 'Hi3D 3.0 — From Image',
 	},
 ];
 const OUTPUT_VALUES = OUTPUTS.map((output) => output.value);
@@ -52,12 +52,12 @@ const operations: INodeProperties[] = OUTPUTS.map(({ value, noun }) => ({
 	default: 'generate',
 }));
 
-const models: INodeProperties[] = OUTPUTS.map(({ value, model, name }) => ({
+const models: INodeProperties[] = OUTPUTS.map(({ value, model, label }) => ({
 	displayName: 'Model',
 	name: 'model',
 	type: 'resourceLocator',
 	displayOptions: { show: { resource: [value] } },
-	default: { mode: 'list', value: model, cachedResultName: name },
+	default: { mode: 'list', value: model, cachedResultName: label },
 	required: true,
 	description: 'The model that does the work. Its own settings appear below.',
 	modes: [
@@ -310,7 +310,9 @@ export class Imagera implements INodeType {
 					returnData.push({ json: { error: message, description: description ?? null }, pairedItem: { item: i } });
 					continue;
 				}
-				if (error instanceof NodeApiError || error instanceof NodeOperationError) throw error;
+				if (error instanceof NodeOperationError) {
+					throw new NodeOperationError(this.getNode(), error, { itemIndex: i });
+				}
 				throw new NodeApiError(this.getNode(), error as JsonObject, { itemIndex: i });
 			}
 		}

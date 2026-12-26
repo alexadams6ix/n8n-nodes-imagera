@@ -66,10 +66,10 @@ export const nodes = [
 	imagera(
 		'Edit',
 		800,
-		generate('image', 'seedream-5-5-edit', { prompt: 'fail once, item {{ $itemIndex }}'.replace(/^/, '='), image_urls: '={{ $json.url }}' }),
+		generate('image', 'seedream-5-5-edit', { prompt: '=item {{ $itemIndex }} [fail once]', image_urls: '={{ $json.url }}' }),
 		{ retryOnFail: true, maxTries: 3, waitBetweenTries: 100 },
 	),
-	imagera('Video', 1000, generate('video', 'happywan', { prompt: '=lost answer {{ $itemIndex }}', duration: 5 })),
+	imagera('Video', 1000, generate('video', 'happywan', { prompt: '=film {{ $itemIndex }} [lost]', duration: 5 })),
 ];
 const connections = Object.fromEntries(
 	nodes.slice(0, -1).map((node, i) => [node.name, { main: [[{ node: nodes[i + 1].name, type: 'main', index: 0 }]] }]),

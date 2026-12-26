@@ -24,9 +24,9 @@ try {
 	const started = (model) => [...api.runs.values()].filter((run) => run.id === model).map((run) => run.text);
 	assert.deepEqual(started('seedream-5-5'), ['a red shoe number 0', 'a blue hat number 1']);
 	// Each edit fails once. n8n repeats the node, and only what failed is started again.
-	assert.deepEqual(started('seedream-5-5-edit'), ['fail once, item 0', 'fail once, item 0', 'fail once, item 1', 'fail once, item 1']);
+	assert.deepEqual(started('seedream-5-5-edit'), ['item 0 [fail once]', 'item 0 [fail once]', 'item 1 [fail once]', 'item 1 [fail once]']);
 	// The answer to the first request gets lost. The run must not be started, or paid, twice.
-	assert.deepEqual(started('happywan'), ['lost answer 0', 'lost answer 1']);
+	assert.deepEqual(started('happywan'), ['film 0 [lost]', 'film 1 [lost]']);
 
 	const [film] = (await run('imageraExample'))('Make the video');
 	assert.equal(film.json.videos.length, 2);

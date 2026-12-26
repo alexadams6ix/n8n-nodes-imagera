@@ -1,5 +1,6 @@
 // A small copy of the Imagera API for tests: same paths, same answers, no cost.
-// Words in the prompt decide what happens: "slow", "fail", "fail once", "busy", "lost" (the first answer never arrives).
+// A sign in the prompt decides what happens: [slow] never finishes, [fail], [fail once], [busy] has no free place at first,
+// [lost] starts the run but its first answer never arrives.
 import { readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 
@@ -91,7 +92,7 @@ export async function startApi(port = 0) {
 			if (action === 'estimate') return send(200, { model: id, usd: 0.056, currency: 'usd', credits: 25 });
 
 			const text = String(body.prompt ?? body.text);
-			if (text.includes('busy') && busy++ === 0) {
+			if (text.includes('[busy]') && busy++ === 0) {
 				return problem(429, 'concurrency_limit_reached', 'Too many runs at once.', { retryable: true }, { 'retry-after': '1' });
 			}
 			const key = request.headers['idempotency-key'];
@@ -102,11 +103,11 @@ export async function startApi(port = 0) {
 			}
 			const requestId = `req_${runs.size + 1}`;
 			const failedBefore = [...runs.values()].some((run) => run.text === text);
-			const fails = text.includes('fail once') ? !failedBefore : text.includes('fail');
+			const fails = text.includes('[fail]') || (text.includes('[fail once]') && !failedBefore);
 			runs.set(requestId, { id, output, text, fails, looks: 0, cancelled: false });
 			const answer = { request_id: requestId, status: 'IN_QUEUE', model: id };
 			if (key) keys.set(key, { body: JSON.stringify(body), answer });
-			if (text.includes('lost')) return request.socket.destroy();
+			if (text.includes('[lost]')) return request.socket.destroy();
 			return send(202, answer);
 		}
 
@@ -119,7 +120,7 @@ export async function startApi(port = 0) {
 			return send(200, { request_id: requestId, status: 'CANCELLED', model: run.id });
 		}
 		if (rest === '/status') run.looks += 1;
-		const status = run.cancelled ? 'CANCELLED' : run.text.includes('slow') || run.looks < 2 ? 'IN_PROGRESS' : run.fails ? 'FAILED' : 'COMPLETED';
+		const status = run.cancelled ? 'CANCELLED' : run.text.includes('[slow]') || run.looks < 2 ? 'IN_PROGRESS' : run.fails ? 'FAILED' : 'COMPLETED';
 		if (rest === '/status') {
 			return send(200, {
 				request_id: requestId,

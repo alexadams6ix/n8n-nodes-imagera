@@ -90,20 +90,20 @@ test('n8n repeats the node: the first run comes back and nothing is started twic
 });
 
 test('n8n repeats the node after a failed run: a new run starts', async () => {
-	const work = generate('seedream-5-5', { prompt: 'fail once please' });
+	const work = generate('seedream-5-5', { prompt: 'a try [fail once]' });
 	await assert.rejects(run(work, { execution: '80' }), /could not finish.*Request ID: req_/);
 	const [item] = await run(work, { execution: '80' });
 	assert.equal(item.json.status, 'COMPLETED');
 });
 
 test('the answer gets lost on the way: the node asks again and pays once', async () => {
-	const [item] = await run(generate('seedream-5-5', { prompt: 'lost in the post' }));
+	const [item] = await run(generate('seedream-5-5', { prompt: 'a letter [lost]' }));
 	assert.equal(item.json.status, 'COMPLETED');
-	assert.equal([...api.runs.values()].filter((entry) => entry.text === 'lost in the post').length, 1);
+	assert.equal([...api.runs.values()].filter((entry) => entry.text === 'a letter [lost]').length, 1);
 });
 
 test('waits for a free place when too many runs are going on', async () => {
-	const [item] = await run(generate('seedream-5-5', { prompt: 'busy street' }));
+	const [item] = await run(generate('seedream-5-5', { prompt: 'a street [busy]' }));
 	assert.equal(item.json.status, 'COMPLETED');
 });
 
@@ -122,7 +122,7 @@ test('a wrong key says where to get one, and "continue on fail" keeps the other 
 		assert.match(error.description, /platform\.imagera\.ai\/keys/);
 		return true;
 	});
-	const [item] = await run(generate('seedream-5-5', { prompt: 'always fail' }), { goOn: true });
+	const [item] = await run(generate('seedream-5-5', { prompt: 'a wall [fail]' }), { goOn: true });
 	assert.match(item.json.error, /could not finish/);
 });
 
@@ -137,7 +137,7 @@ test('without waiting it returns the request ID, and Run > Get fetches the resul
 });
 
 test('gives up after the timeout and names the request', async () => {
-	await assert.rejects(run(generate('happywan', { prompt: 'a slow river' }, { timeoutMinutes: 0.05 })), /Still running.*req_/);
+	await assert.rejects(run(generate('happywan', { prompt: 'a river [slow]' }, { timeoutMinutes: 0.05 })), /Still running.*req_/);
 });
 
 test('cancels a waiting run, and says why a started run cannot be cancelled', async () => {

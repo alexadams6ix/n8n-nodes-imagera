@@ -27,6 +27,14 @@ jobs:
       - run: npm run lint
       - run: npm run build
       - run: npm test
+      - run: npm pack
+      - name: The security scan of n8n's reviewers
+        run: npx -y @n8n/scan-community-package@latest .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: package
+          path: n8n-nodes-imagera-*.tgz
+          if-no-files-found: error
 
   n8n:
     name: A workflow in a real n8n

@@ -2,3 +2,4 @@ node_modules
 dist
 .n8n-test
 pictures
+*.tgz

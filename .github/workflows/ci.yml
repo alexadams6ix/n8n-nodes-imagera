@@ -41,3 +41,14 @@ jobs:
       - run: npm run build
       - run: npm install -g n8n@latest --no-audit --no-fund
       - run: npm run test:n8n
+      - name: Pictures of the node in the editor
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          npm install -g playwright-core@latest --no-audit --no-fund
+          GLOBAL_MODULES=$(npm root -g) node tests/pictures.mjs
+      - uses: actions/upload-artifact@v4
+        if: always() && github.event_name == 'workflow_dispatch'
+        with:
+          name: pictures
+          path: pictures
+          if-no-files-found: ignore

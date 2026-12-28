@@ -153,6 +153,7 @@ test('get price runs nothing', async () => {
 	const before = api.runs.size;
 	const [item] = await run({ ...generate('seedream-5-5', { prompt: 'what does it cost' }), operation: 'getPrice' });
 	assert.equal(item.json.usd, 0.056);
+	assert.equal(item.json.held_usd, 0.07);
 	assert.equal(api.runs.size, before);
 });
 

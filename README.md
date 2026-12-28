@@ -20,7 +20,7 @@ For real runs create a live key and add a balance at [platform.imagera.ai/billin
 | Resource | Operation | What it does |
 |---|---|---|
 | Image, Video, Audio, 3D Model | Generate | Runs the model you choose, waits for it and returns the addresses of the files |
-| Image, Video, Audio, 3D Model | Get Price | Returns the exact price in dollars and runs nothing |
+| Image, Video, Audio, 3D Model | Get Price | Returns the price in dollars and runs nothing. `held_usd`, where it is in the answer, is the most you pay: a backup server can cost more |
 | File | Upload | Turns a file from n8n into a link that every model can read (live key only) |
 | Run | Get | Returns the state of a run and, once it is finished, its files |
 | Run | Cancel | Cancels a run that is still in the queue |

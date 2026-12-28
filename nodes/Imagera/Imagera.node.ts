@@ -45,7 +45,7 @@ const operations: INodeProperties[] = OUTPUTS.map(({ value, noun }) => ({
 		{
 			name: 'Get Price',
 			value: 'getPrice',
-			description: 'Get the exact price in dollars without running anything',
+			description: 'Get the price in dollars without running anything',
 			action: `Get the price of ${noun}`,
 		},
 	],

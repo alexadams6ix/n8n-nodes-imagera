@@ -89,7 +89,7 @@ export async function startApi(port = 0) {
 				}).map(([key]) => ({ path: `/${key}`, rule: 'type', message: 'has the wrong type' })),
 			];
 			if (errors.length) return problem(422, 'invalid_request', 'The input does not fit the model.', { errors, retryable: false });
-			if (action === 'estimate') return send(200, { model: id, usd: 0.056, currency: 'usd', credits: 25 });
+			if (action === 'estimate') return send(200, { model: id, usd: 0.056, held_usd: 0.07, currency: 'usd', credits: 25 });
 
 			const text = String(body.prompt ?? body.text);
 			if (text.includes('[busy]') && busy++ === 0) {

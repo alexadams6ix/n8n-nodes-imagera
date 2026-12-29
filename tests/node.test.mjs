@@ -137,7 +137,7 @@ test('without waiting it returns the request ID, and Run > Get fetches the resul
 });
 
 test('a file beside the result comes last, as an address and as a file', async () => {
-	const [{ json, binary }] = await run(generate('happywan', { prompt: 'a kite [last frame]' }));
+	const [{ json, binary }] = await run(generate('happywan', { prompt: 'a kite [last frame]' }, { download: true }));
 	assert.equal(json.urls.length, 3);
 	assert.match(json.urls[2], /-last\.png/);
 	assert.equal(json.url, json.videos[0].url);

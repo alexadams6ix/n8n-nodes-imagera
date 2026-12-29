@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-imagera",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "n8n community node for Imagera: make images, videos, voices, music and 3D models with 400 AI models",
 	"license": "MIT",
 	"homepage": "https://imagera.ai",

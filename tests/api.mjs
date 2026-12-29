@@ -136,6 +136,7 @@ export async function startApi(port = 0) {
 			status,
 			model: run.id,
 			[list]: [1, 2].map((n) => ({ url: `${origin}/files/${requestId}-${n}.png?signature=abc`, file_name: `${requestId}-${n}.png`, content_type: 'image/png' })),
+			...(run.text.includes('[last frame]') && { extras: { last_frame: { url: `${origin}/files/${requestId}-last.png?signature=abc`, file_name: 'last.png', content_type: 'image/png' } } }),
 		});
 	});
 

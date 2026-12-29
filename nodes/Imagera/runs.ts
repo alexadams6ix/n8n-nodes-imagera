@@ -80,9 +80,12 @@ async function toItem(
 	itemIndex: number,
 	download: boolean,
 ): Promise<INodeExecutionData> {
-	const files = ['images', 'videos', 'audio', 'files'].flatMap(
-		(key) => (result[key] as Array<{ url: string; content_type?: string; file_name?: string }> | undefined) ?? [],
-	);
+	type MediaFile = { url: string; content_type?: string; file_name?: string };
+	const files = [
+		...['images', 'videos', 'audio', 'files'].flatMap((key) => (result[key] as MediaFile[] | undefined) ?? []),
+		// What a model makes beside its result when asked, such as the last frame of a clip.
+		...Object.values((result.extras as Record<string, MediaFile> | undefined) ?? {}),
+	];
 	const item: INodeExecutionData = {
 		json: { ...result, url: files[0]?.url ?? null, urls: files.map((file) => file.url) },
 		pairedItem: { item: itemIndex },

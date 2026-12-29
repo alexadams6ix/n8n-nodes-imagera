@@ -136,6 +136,14 @@ test('without waiting it returns the request ID, and Run > Get fetches the resul
 	assert.equal(done.json.videos.length, 2);
 });
 
+test('a file beside the result comes last, as an address and as a file', async () => {
+	const [{ json, binary }] = await run(generate('happywan', { prompt: 'a kite [last frame]' }));
+	assert.equal(json.urls.length, 3);
+	assert.match(json.urls[2], /-last\.png/);
+	assert.equal(json.url, json.videos[0].url);
+	assert.equal(binary.data_2.fileName, 'last.png');
+});
+
 test('gives up after the timeout and names the request', async () => {
 	await assert.rejects(run(generate('happywan', { prompt: 'a river [slow]' }, { timeoutMinutes: 0.05 })), /Still running.*req_/);
 });
